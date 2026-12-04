@@ -33,6 +33,7 @@ import {
 } from '../components/exercises/index.js'
 import { complexityColor } from '../utils/complexity.js'
 import { useNotesStore } from '../store/notesStore.js'
+import BookmarkButton from '../components/ui/BookmarkButton.jsx'
 import { ImageIcon, LinkIcon } from '../components/ui/Icons.jsx'
 
 
@@ -264,6 +265,7 @@ export default function Concept() {
           <span className={`text-xs px-2 py-0.5 rounded border font-medium ${DIFF_STYLE[difficulty]}`}>
             {difficulty}
           </span>
+          <BookmarkButton slug={slug} title={title} />
           <ShareMenu concept={concept} accent={accent} targetRef={onScreenCardRef} />
         </div>
       </header>

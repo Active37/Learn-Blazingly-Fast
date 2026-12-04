@@ -83,6 +83,7 @@ export function getRoadmapMeta(roadmap: Roadmap): ArticleMeta {
 const pages: Record<string, PageMeta> = {
   '/': { title: SITE_NAME, description: DEFAULT_DESCRIPTION },
   '/browse': { title: `Browse Concepts — ${SITE_NAME}`, description: 'Browse all 400+ computer science concepts.' },
+  '/saved': { title: `Saved Lessons — ${SITE_NAME}`, description: 'Revisit the computer science lessons you have saved.' },
   '/projects': { title: `Projects — ${SITE_NAME}`, description: 'Hands-on projects to practice your skills.' },
   '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python and JavaScript in your browser.' },
   '/roadmaps': { title: `Roadmaps — ${SITE_NAME}`, description: 'Career learning paths for software engineers.' },

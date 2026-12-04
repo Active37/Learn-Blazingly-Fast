@@ -21,6 +21,7 @@ const Project      = lazy(() => import('./pages/Project.jsx'))
 const Testimonials = lazy(() => import('./pages/Testimonials.jsx'))
 const Certificates = lazy(() => import('./pages/Certificates.jsx'))
 const Notes        = lazy(() => import('./pages/Notes.jsx'))
+const SavedLessons = lazy(() => import('./pages/SavedLessons.jsx'))
 const Leaderboard  = lazy(() => import('./pages/Leaderboard.jsx'))
 const Roadmaps     = lazy(() => import('./pages/Roadmaps.jsx'))
 const Roadmap      = lazy(() => import('./pages/Roadmap.jsx'))
@@ -72,6 +73,7 @@ export default function App() {
           <Route path="/testimonials"    element={<Testimonials />} />
           <Route path="/certificates"    element={<Certificates />} />
           <Route path="/notes"           element={<Notes />} />
+          <Route path="/saved"           element={<SavedLessons />} />
           <Route path="/leaderboard"     element={<Leaderboard />} />
           <Route path="/roadmaps"        element={<Roadmaps />} />
           <Route path="/roadmaps/:slug"  element={<Roadmap />} />

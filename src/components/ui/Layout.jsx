@@ -6,7 +6,7 @@ import { useState, useEffect, Suspense } from 'react'
 import { toast } from 'react-hot-toast'
 import { useProgressStore } from '../../store/progressStore.js'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, BarChart3 } from 'lucide-react'
+import { Bookmark, Mail, BarChart3 } from 'lucide-react'
 import { trackPageView } from '../../services/analytics.js'
 import {
   GridIcon, CodeIcon, MapIcon, BookIcon, RefreshIcon,
@@ -27,6 +27,7 @@ const PRIMARY_LINKS = [
 
 // Secondary links shown only in mobile drawer (and also accessible via drawer on desktop)
 const MORE_LINKS = [
+  { to: '/saved',        label: 'Saved Lessons' },
   { to: '/notes',        label: 'Notes'        },
   { to: '/leaderboard',  label: 'Leaderboard'  },
   { to: '/certificates', label: 'Certificates' },
@@ -350,6 +351,7 @@ function PageFallback() {
 
 // ─── Nav icons for mobile drawer ─────────────────────────────────────────────
 const NAV_ICON_COMPONENT = {
+  '/saved':        <Bookmark    className="w-4 h-4" />,
   '/browse':       <GridIcon    className="w-4 h-4" />,
   '/projects':     <CodeIcon    className="w-4 h-4" />,
   '/roadmaps':     <MapIcon     className="w-4 h-4" />,

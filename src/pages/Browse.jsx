@@ -1,21 +1,16 @@
 import { useState, useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useConceptStore }  from '../store/conceptStore.js'
 import { useProgressStore } from '../store/progressStore.js'
 import { searchConcepts } from '../utils/search.js'
 import SEO from '../components/ui/SEO.jsx'
+import ConceptCard from '../components/ui/ConceptCard.jsx'
 import { getPageMeta } from '../utils/seo'
 
 // ─── constants ─────────────────────────────────────────────────────────────
 
 const DIFF_ORDER = ['beginner', 'intermediate', 'advanced']
-
-const DIFF_STYLE = {
-  beginner:     'bg-green-900/30 text-green-400 border-green-900',
-  intermediate: 'bg-yellow-900/30 text-yellow-400 border-yellow-900',
-  advanced:     'bg-red-900/30 text-red-400 border-red-900',
-}
 
 // ─── Browse page ────────────────────────────────────────────────────────────
 
@@ -162,67 +157,7 @@ colorFn={v =>
   )
 }
 
-// ─── ConceptCard ────────────────────────────────────────────────────────────
-
-function ConceptCard({ concept, prog }) {
-  const { slug, title, domain, category, difficulty } = concept
-  const passed  = prog.exercise_passed
-  const viewed  = prog.viewed
-
-  return (
-    <Link
-      to={`/concept/${slug}`}
-      className="group relative flex flex-col gap-3 p-4 rounded-xl border border-surface-600 bg-surface-800 hover:border-surface-400 hover:bg-surface-700 hover:-translate-y-0.5 transition-all duration-150 cursor-pointer"
-    >
-      {/* Domain + status row */}
-      <div className="flex items-center justify-between">
-        <DomainBadge domain={domain} />
-        <StatusDot passed={passed} viewed={viewed} />
-      </div>
-
-      {/* Title */}
-      <div className="flex-1">
-        <p className="font-semibold text-sm text-gray-100 leading-snug group-hover:text-white transition-colors">
-          {title}
-        </p>
-        <p className="text-xs text-gray-400 mt-0.5">{category}</p>
-      </div>
-
-      {/* Difficulty pill */}
-      <span className={`self-start text-xs px-2 py-0.5 rounded border font-medium ${DIFF_STYLE[difficulty]}`}>
-        {difficulty}
-      </span>
-    </Link>
-  )
-}
-
 // ─── small atoms ────────────────────────────────────────────────────────────
-
-const DOMAIN_BADGE_STYLE = {
-  DSA:                  'bg-dsa-600/20 text-dsa-400',
-  ML:                   'bg-ml-500/20 text-ml-400',
-  AI:                   'bg-ai-500/20 text-ai-400',
-  Frontend:             'bg-frontend-500/20 text-frontend-400',
-  Backend:              'bg-backend-500/20 text-backend-400',
-  'Software Engineering': 'bg-se-500/20 text-se-400',
-  'Business Logic':     'bg-blue-600/20 text-blue-400',
-}
-
-function DomainBadge({ domain }) {
-  const style = DOMAIN_BADGE_STYLE[domain] ?? 'bg-gray-500/20 text-gray-400'
-  const label = domain === 'Software Engineering' ? 'SE' : domain
-  return (
-    <span className={`text-xs font-semibold px-1.5 py-0.5 rounded ${style}`}>
-      {label}
-    </span>
-  )
-}
-
-function StatusDot({ passed, viewed }) {
-  if (passed)      return <span className="text-green-400 text-sm leading-none" title="Exercise passed">✓</span>
-  if (viewed)      return <span className="text-gray-400 text-base leading-none" title="Visited">•</span>
-  return null
-}
 
 function PillGroup({ options, labels = {}, value, onChange, colorFn, concepts = [] }) {
   const getCompletedDomains = useProgressStore(s => s.getCompletedDomains)
